@@ -43,3 +43,55 @@ L.push([
 ['函數','return 會交回結果。修改 double，令佢回傳輸入值嘅兩倍。','function double(n){ return n }\nconsole.log(double(8))','16'],
 ['小專題・平均分','用 for...of 逐個取分數加落 total，再用 / 除以 marks.length 計平均。','const marks = [70,80,90]\nlet total = 0\nfor(const n of marks){\n  // 喺度累加\n}\nconsole.log(total)','80']
 ])
+
+// Append lessons so saved subject and lesson indices remain stable.
+function addLessons(subject, rows) {
+  L[subject].push(...rows.trim().split('\n').map(row=>row.split('|')))
+}
+addLessons(2,`
+機場報到|Could I have a window seat, please?｜唔該，我想坐窗口位。靠走廊嘅座位就叫 aisle seat。|想坐窗口位，填入 a ___ seat。|window|door|glass
+酒店入住|I have a reservation under the name Lee.｜我用 Lee 呢個名訂咗房。under the name 後面接訂房人姓名。|I have a reservation ___ the name Lee.|under|below|inside
+搭車轉線|Where do I change trains?｜我喺邊個站轉車？轉乘另一班火車用 change trains。|Where do I ___ trains?|change|turn|replace
+買車票|A return ticket to Oxford, please.｜唔該，一張去牛津嘅來回票。英式英文用 single 表示單程。|英式英文嘅來回票係 a ___ ticket。|return|single|back
+試衫|Can I try this on?｜我可唔可以試穿呢件？用 it 代替件衫時，要放喺 try 同 on 中間。|Can I try it ___?|on|in|up
+換尺碼|Do you have this in a smaller size?｜呢件有冇細一個碼？比較兩個尺碼用 smaller 或 larger。|細啲嘅尺碼係 a ___ size。|smaller|smallest|more small
+分開埋單|Could we pay separately?｜我哋可唔可以分開畀錢？separately 形容點樣付款。|Could we pay ___?（分開）|separately|separate|separation
+講喜好|I prefer tea to coffee.｜比起咖啡，我鍾意茶多啲。prefer A to B，較鍾意嘅放前面。|I prefer tea ___ coffee.|to|than|from
+約朋友|Are you free this Saturday?｜今個星期六得唔得閒？this Saturday 前面唔使加 on。|Are you ___ this Saturday?（得閒）|free|freedom|freely
+講過去|I missed the bus this morning.｜我今朝趕唔切搭巴士。已經發生咗，miss 加 ed。|I ___ the bus yesterday.|missed|miss|missing
+失物處|I've lost my wallet.｜我唔見咗銀包，而家仲未搵返。I've 係 I have 嘅縮寫，lose 嘅過去分詞係 lost。|I've ___ my wallet.|lost|lose|losing
+電話留言|Would you like to leave a message?｜你想唔想留言？leave a message 係留言，take a message 係代人記低留言。|Would you like to ___ a message?（留言）|leave|hold|keep
+`)
+addLessons(3,`
+五十音・さ行|さ sa、し shi、す su、せ se、そ so。し 讀 shi。すし（壽司）最後一個音就係 し。|すし 點讀？|sushi|sashi|susu
+五十音・た行|た ta、ち chi、つ tsu、て te、と to。留意 ち 同 つ，つき 係月亮。|つき 點讀？|tsuki|chiki|taki
+五十音・な行|な na、に ni、ぬ nu、ね ne、の no。ねこ 係貓，いぬ 係狗。|「貓」用平假名點寫？|ねこ|いぬ|なに
+道謝|ありがとうございます。（Arigatō gozaimasu.）多謝你。對店員或初次見面嘅人，可以用呢句禮貌道謝。|補全禮貌講法，ありがとう___。|ございます|ください|でした
+問洗手間|すみません、トイレはどこですか。（Sumimasen, toire wa doko desu ka.）唔好意思，洗手間喺邊？先講 すみません 引起注意。|洗手間嘅片假名係咩？|トイレ|ホテル|カメラ
+餐廳入座|二人です。（Futari desu.）兩位。數人數時，一位讀 ひとり，兩位讀 ふたり。|二人 用平假名點寫？|ふたり|ひとり|ににん
+便利店|袋はいりません。（Fukuro wa irimasen.）我唔需要袋。いります 係需要，いりません 係唔需要。|唔要袋點講？袋は___。|いりません|います|あります
+問時間|今、何時ですか。（Ima, nanji desu ka.）而家幾點？何時 喺呢句讀 なんじ。|「幾點」用平假名點寫？|なんじ|なんにん|なんさい
+搭的士|この住所までお願いします。（Kono jūsho made onegai shimasu.）唔該去呢個地址。まで 表示行程終點。|この住所___お願いします。|まで|から|より
+酒店寄存|荷物を預けてもいいですか。（Nimotsu o azukete mo ii desu ka.）可以寄存行李嗎？動詞て形加 もいいですか 用嚟問准許。|「行李」用平假名點寫？|にもつ|みず|にもじ
+聽唔清楚|もう一度お願いします。（Mō ichido onegai shimasu.）唔該再講一次。もう一度 就係再一次。|「再一次」用平假名點寫？|もういちど|もうすぐ|まだ
+講喜好|私は猫が好きです。（Watashi wa neko ga suki desu.）我鍾意貓。鍾意嘅對象後面用 が。|私は猫___好きです。|が|を|で
+`)
+
+addLessons(0,`
+平分底池|公共牌係同花色 A、K、Q、J、10，人人都可以用呢五張組成皇家同花順。手牌再大都唔會贏多一截。|兩人攤牌，公共牌已係皇家同花順，邊個贏？|平分|有 A 嗰個|莊位
+兩對比大小|兩對先比大嗰對，再比細嗰對，最後先比第五張。例如 K、K、4、4、2 贏 Q、Q、J、J、A。|兩對 K 同 4，對住兩對 Q 同 J，邊手大？|K 同 4|Q 同 J|平手
+A 嘅兩個位置|A 可以做順子最低嘅一張，組成 A、2、3、4、5，亦可以排喺 K 後面。但唔可以跨過 A 接返去 2。|邊組點數係順子？|A 2 3 4 5|Q K A 2 3|J Q K A 2
+葫蘆比較|兩副葫蘆先睇三條。即使另一手有一對 A，三條 8 都贏三條 7。|88822 同 777AA，邊手大？|88822|777AA|平手
+`)
+addLessons(1,`
+車嘅路線|車可以沿橫線或直線行任意步，中間唔可以越過其他棋。想進攻之前，先睇清楚有冇自己嘅兵擋路。|車前面有自己嘅兵，車可以跳過去嗎？|唔可以|可以|過河就可以
+士守九宮|士每步沿九宮斜線行一格。喺九宮中心時，最多可以揀四個角，唔可以直行。|九宮中心嘅士，四角都冇棋，最多有幾個落點？|4|5|8
+塞象眼|相沿對角行兩格，唔可以過河。中間嗰個斜格叫象眼，有任何棋子就會擋住呢一步。|對方隻馬佔住象眼，隻相可唔可以越過去？|唔可以|可以|只限食棋
+解除將軍|被車將軍時，可以移開帥、食走架車，或者喺中間擋住條直線。行完之後，帥一定要安全。|敵車緊貼住帥將軍，中間有幾多格可以擋？|0|1|2
+`)
+L[4].push(
+  ['字串長度','用 .length 計英文字母數目。將輸出改為 campus 嘅長度。','const word = "campus"\nconsole.log(word)','6'],
+  ['加項目','push 會喺陣列尾加一項。印出長度前，加入一個新項目。','const bag = ["筆","紙"]\nconsole.log(bag.length)','3'],
+  ['篩選分數','filter 會保留符合條件嘅項目。將條件改成大過或等於 60。','const scores = [40,60,80]\nconsole.log(scores.filter(x => x > 60).join(","))','60,80'],
+  ['批量換算','map 會逐個轉換陣列入面嘅值。將米乘以 100 換成厘米。','const metres = [1,2,5]\nconsole.log(metres.map(x => x).join(","))','100,200,500']
+)

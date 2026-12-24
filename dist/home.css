@@ -42,3 +42,14 @@ header .row{gap:4px}
 header button{padding:6px;font-size:.875rem}
 .brand{letter-spacing:0}
 }
+
+.listening{margin:14px 0}
+.listening button{padding:9px clamp(7px,2vw,14px)}
+.listening small:not(:empty),#speechState:not(:empty){display:block;margin-top:8px}
+.quick{padding:16px;background:#fff3ce;border-radius:20px}
+.quick h2{font-size:1.1rem;margin-bottom:9px}
+.quick button{flex:1;padding:10px 3px;color:#154f40;border-color:#e6d69d}
+.kana{width:96%;padding:6px 0;border-radius:10px;font-size:1.1rem}
+summary{cursor:pointer}
+details.hint p{margin:8px 0;font-size:1.2rem;font-weight:650}
+@media(min-width:681px) and (max-width:1000px){.subjects{grid-column:2;grid-row:1/3}}

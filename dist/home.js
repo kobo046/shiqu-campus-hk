@@ -18,6 +18,9 @@ function campusHome(){
         ${join(names.map((name,i)=>`<button class="pin" style="left:${pos[i][0]}%;top:${pos[i][1]}%;--c:${colors[i]}" onclick="go(${i})"><b aria-hidden="true">${icons[i]}</b>${name}</button>`))}
       </div>
       <aside>
+        <section class="quick"><h2>聽一聽，跟住讀</h2><div class="row">
+          <button onclick="go(2)">▶ 英文發音</button><button onclick="go(3)">▶ 日文發音</button>
+        </div></section>
         <section class="next">
           <div class="line">學習進度<span>${completed} / ${length} 堂</span></div>
           ${progress(completed,length)}
