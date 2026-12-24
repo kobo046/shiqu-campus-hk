@@ -12,7 +12,7 @@ function campusHome(){
   })
   $('app').innerHTML=`<section class="campus">
     <div class="welcome"><h1>${next<0?'全部完成，叻晒！':completed?'歡迎返嚟，今日學啲咩？':'今日想學啲咩？'}</h1>
-    <p>撳地圖上嘅學堂開始上堂，每堂首次答啱可獲 <b>10 XP</b>。</p></div>
+    <p>撳地圖上嘅學堂開始上堂，每堂首次完成可獲 <b>10 XP</b>。</p></div>
     <div class="campus-grid">
       <div class="map"><img src="map.png" alt="拾趣學園，五座學堂同中央 AI 學習站">
         ${join(names.map((name,i)=>`<button class="pin" style="left:${pos[i][0]}%;top:${pos[i][1]}%;--c:${colors[i]}" onclick="go(${i})"><b aria-hidden="true">${icons[i]}</b>${name}</button>`))}
@@ -21,7 +21,7 @@ function campusHome(){
         <section class="quick"><h2>聽一聽，跟住讀</h2><div class="row">
           <button onclick="go(2)">▶ 英文發音</button><button onclick="go(3)">▶ 日文發音</button>
         </div></section>
-        <section class="quick practice-links"><h2>動手練習</h2><div class="row"><button onclick="go(0,2)">多人牌桌</button><button onclick="go(5)">AI 學堂</button></div></section>
+        <section class="quick practice-links"><h2>動手練習</h2><div class="row"><button onclick="go(0,2)">多人牌桌</button><button onclick="go(5)">AI 實戰班</button></div></section>
         <section class="next">
           <div class="line">學習進度<span>${completed} / ${length} 堂</span></div>
           ${progress(completed,length)}
