@@ -8,7 +8,7 @@ function go(i,t=0,j=-1){s=i;tab=t;k=j<0&&L[i]?Math.max(0,L[i].findIndex((_,n)=>!
 function menu(){return join(names.map((n,i)=>btn(icons[i]+'　'+n+'<span>'+count(i)+' / '+L[i].length+' 堂</span>','go('+i+')')))}
 function render(){
 score()
-if(s<0){$('app').innerHTML=`<div class=row style="justify-content:space-between;margin:0 auto 12px;max-width:108vh"><div><h1 style="margin:0">今日想學啲咩？</h1><div class=sub>撳建築物入學堂，答啱每課可獲 10 XP</div></div>${btn(total()?'繼續學習':'開始第一手牌','resume()','primary')}</div><div class=map><img src="map.png" alt="五座學堂環繞噴水池嘅校園地圖">${join(names.map((n,i)=>`<button class=pin style="left:${pos[i][0]}%;top:${pos[i][1]}%;--c:${colors[i]}" onclick="go(${i})"><b>${icons[i]}</b>${n}</button>`))}</div><div class="mobile list">${menu()}</div>`;return}
+if(s<0)return campusHome()
 if(s===5){$('app').innerHTML=`<h1>我的學習紀錄</h1><div class=box><h2>★ ${total()*10} XP　·　${total()} / ${L.flat().length} 堂</h2><progress value="${total()}" max="${L.flat().length}"></progress><p>${keep?'完成紀錄儲存喺呢個瀏覽器。':'瀏覽器未能儲存，紀錄只限今次使用。'}每課只計分一次。</p><div class=list>${menu()}</div></div>`;return}
 let tabs=[['課堂','逐步示範','實戰牌桌','牌型速查'],['課堂','開局示範','對弈'],['情境課堂','默寫練習'],['情境課堂','默寫練習','假名表'],['JavaScript 實驗室']][s]
 $('app').innerHTML=`<div class=row style="justify-content:space-between"><h1 style="margin:0">${names[s]}學堂</h1><small>已完成 ${count(s)} / ${L[s].length} 堂</small></div><nav>${join(tabs.map((t,i)=>btn(t,'go('+s+','+i+','+k+')',i===tab?'on':'')))}</nav><div id=view></div>`
