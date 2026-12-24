@@ -14,17 +14,18 @@ function campusHome(){
     <div class="welcome"><h1>${next<0?'全部完成，叻晒！':completed?'歡迎返嚟，今日學啲咩？':'今日想學啲咩？'}</h1>
     <p>撳地圖上嘅學堂開始上堂，每堂首次答啱可獲 <b>10 XP</b>。</p></div>
     <div class="campus-grid">
-      <div class="map"><img src="map.png" alt="拾趣學園，五座學堂圍住中央噴水池">
+      <div class="map"><img src="map.png" alt="拾趣學園，五座學堂同中央 AI 學習站">
         ${join(names.map((name,i)=>`<button class="pin" style="left:${pos[i][0]}%;top:${pos[i][1]}%;--c:${colors[i]}" onclick="go(${i})"><b aria-hidden="true">${icons[i]}</b>${name}</button>`))}
       </div>
       <aside>
         <section class="quick"><h2>聽一聽，跟住讀</h2><div class="row">
           <button onclick="go(2)">▶ 英文發音</button><button onclick="go(3)">▶ 日文發音</button>
         </div></section>
+        <section class="quick practice-links"><h2>動手練習</h2><div class="row"><button onclick="go(0,2)">多人牌桌</button><button onclick="go(5)">AI 學堂</button></div></section>
         <section class="next">
           <div class="line">學習進度<span>${completed} / ${length} 堂</span></div>
           ${progress(completed,length)}
-          <p>${next<0?'五科課堂全部完成':names[next]+' · '+lesson}</p>
+          <p>${next<0?'六科課堂全部完成':names[next]+' · '+lesson}</p>
           <button onclick="resume()">${next<0?'查看成績':completed?'繼續學習':'開始第一課'}</button>
         </section>
         <section class="subjects"><h2>全部學堂</h2>${join(subjects)}</section>
