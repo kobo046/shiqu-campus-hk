@@ -36,8 +36,17 @@ function readAloud(rate=1, text=example()){
       voices.find(v=>v.lang.slice(0,2)===lang.slice(0,2))
     if(voice) u.voice=voice
     status.textContent='準備播放⋯'
-    u.onstart=()=>{if(speech===u)status.textContent=rate<1?'慢速播放中':'播放中'}
-    u.onend=()=>{if(speech===u){speech=null;status.textContent='播完，可以再聽一次。'}}
+    let started=Date.now()
+    u.onstart=()=>{
+      started=Date.now()
+      if(speech===u)status.textContent=rate<1?'慢速播放中':'播放中'
+    }
+    u.onend=()=>{
+      if(speech!==u)return
+      speech=null
+      const tooShort=Date.now()-started < (text.length>5?350:70)
+      status.textContent=tooShort || (voices.length && !voice) ? help : '播完，可以再聽一次。'
+    }
     u.onerror=()=>{if(speech===u){speech=null;status.textContent=help}}
     engine.resume()
     engine.speak(u)
